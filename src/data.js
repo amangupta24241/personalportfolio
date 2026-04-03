@@ -44,10 +44,10 @@ export const CONTACT_CONFIG = {
   phone: '7566104359',
   socials: [
     { name: 'Instagram', icon: 'fa-instagram', url: 'https://www.instagram.com/engineer__whoclicks?utm_source=ig_web_button_share_sheet&igsh=ZDNlZDc0MzIxNw==', color: '#e4405f', profilePic: '/instagram_profile.jpg' },
-    { name: 'Facebook', icon: 'fa-facebook', url: 'https://facebook.com/engineer__whoclicks', color: '#1877f2', profilePic: '/facebook_profile.jpg' },
+    { name: 'Facebook', icon: 'fa-facebook', url: 'https://www.facebook.com/share/1DHkJiNEKu/', color: '#1877f2', profilePic: '/facebook_profile.jpg' },
     { name: 'WhatsApp', icon: 'fa-whatsapp', url: 'https://wa.me/7566104359', color: '#25d366', profilePic: '/aman_about.jpg' },
     { name: 'GitHub', icon: 'fa-github', url: 'https://github.com/amangupta24241', color: '#333', profilePic: '/github_profile.jpg' },
-    { name: 'LinkedIn', icon: 'fa-linkedin', url: 'https://linkedin.com/in/amangupta', color: '#0077b5', profilePic: '/linkdin.png' },
+    { name: 'LinkedIn', icon: 'fa-linkedin', url: 'https://www.linkedin.com/in/aman-gupta-aa3259322?utm_source=share_via&utm_content=profile&utm_medium=member_android', color: '#0077b5', profilePic: '/linkdin.png' },
     { name: 'Telegram', icon: 'fa-telegram', url: 'https://t.me/amangupta', color: '#0088cc' }
   ]
 }

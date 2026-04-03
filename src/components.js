@@ -25,7 +25,7 @@ export const renderFooter = () => `
     <div class="footer-cta">
       <h2>Reach Out to me!</h2>
       <p>Discuss a project or just want to say hi? My inbox is open for all.</p>
-      <strong>"Software Engineer @SadaPay | building refactornow.dev"</strong>
+      <strong>"Software Engineer @Engineer__whoclicks | building refactornow.dev"</strong>
     </div>
 
     <div class="footer-meta">
