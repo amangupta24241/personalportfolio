@@ -1,0 +1,175 @@
+/**
+ * FULL PAGE VIEWS
+ * Combined templates for Home and Connect pages.
+ */
+
+import { renderNavbar, renderFooter, renderGalleryItem, renderExperienceCard } from './components'
+import { GALLERY_DATA, EXPERIENCE_DATA, CONTACT_CONFIG } from './data'
+
+export const renderHome = () => `
+  ${renderNavbar()}
+  <main id="main-content">
+    <section id="hero" class="hero">
+      <div class="hero-content">
+        <h1 class="fade-up">DIL SE<br><span class="highlight">CODER.</span></h1>
+        <p class="tagline fade-up">Software Engineer | Photographer | Gamer</p>
+        <div class="cta-btns fade-up">
+          <button class="glow-btn" id="explore-btn">Explore Journey</button>
+          <button id="impact-btn" class="glow-btn" style="background: transparent; border: 1px solid var(--primary); margin-left: 15px;">
+            Impact: <span id="counter">0</span>x
+          </button>
+        </div>
+      </div>
+      <div class="hero-image fade-up">
+        <img src="/aman_hero.jpg" alt="Aman Gupta Portfolio Hero">
+      </div>
+    </section>
+
+    <section id="about" class="glass-card fade-up">
+      <div class="about-container">
+        <div class="about-image-wrapper slide-in-left">
+          <img src="/linkdin.png" alt="Aman Gupta Professional Look">
+        </div>
+        <div class="about-content slide-in-right">
+          <h2>ABOUT ME</h2>
+          <p class="about-text">
+            I am a passionate Computer Science student at **SAGE University, Indore**, currently diving deep into **Full-Stack Development**. I am honing my skills in the **MERN Stack** (MongoDB, Express.js, React, Node.js) through professional certification at SSI Digital Academy.
+          </p>
+          <p class="about-text">
+            I love the challenge of building scalable web applications and blending technical logic with clean design. When I’m not coding, you’ll likely find me behind a camera lens, capturing the world through **photography**, which helps me maintain a sharp eye for detail in both art and code.
+          </p>
+          <div class="stats-grid">
+            <div class="stat-item"><span class="stat-number">50+</span><span class="stat-label">Projects Built</span></div>
+            <div class="stat-item"><span class="stat-number">100k+</span><span class="stat-label">Lines of Code</span></div>
+            <div class="stat-item"><span class="stat-number">500+</span><span class="stat-label">GitHub Stars</span></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="gallery" class="fade-up gallery-section">
+      <h2 class="section-title">GALLERY</h2>
+      <div class="gallery-grid">
+        ${GALLERY_DATA.map(item => renderGalleryItem(item)).join('')}
+      </div>
+    </section>
+
+    <section id="experience">
+      <h2 class="section-title">TECH STACK & PROJECTS</h2>
+      <div class="experience-grid">
+        ${EXPERIENCE_DATA.map(card => renderExperienceCard(card)).join('')}
+      </div>
+    </section>
+
+    <section id="philosophy" class="fade-up philosophy-section">
+      <h2 style="color: var(--primary);">"SCALE. OPTIMIZE. REPEAT."</h2>
+      <p class="philosophy-quote">
+        "Code is like photography; it's all about the right perspective and attention to the smallest details."
+      </p>
+    </section>
+  </main>
+  ${renderFooter()}
+`
+
+export const renderConnect = () => `
+  ${renderNavbar()}
+  <main id="main-content" class="connect-page">
+    <section id="connect" class="fade-up">
+      <div class="connect-header">
+        <h1 class="hero-title"><span class="highlight">LET'S</span> CONNECT.</h1>
+        <p class="tagline">Have a project in mind? Let's build something extraordinary together.</p>
+      </div>
+
+      <div class="glass-card contact-form-container">
+        <form id="inquiry-form" class="connect-form">
+          <div class="form-grid">
+            <div class="form-group">
+              <label for="name">Full Name</label>
+              <input type="text" id="name" name="name" placeholder="John Doe" required>
+            </div>
+            <div class="form-group">
+              <label for="email">Email Address</label>
+              <input type="email" id="email" name="email" placeholder="john@example.com" required>
+            </div>
+            <div class="form-group full-width">
+              <label for="subject">Inquiry Type</label>
+              <select id="subject" name="subject" required>
+                <option value="" disabled selected>Select an option</option>
+                <option value="project">New Project</option>
+                <option value="collaboration">Collaboration</option>
+                <option value="photography">Photography Inquiry</option>
+                <option value="other">Other</option>
+              </select>
+            </div>
+            <div class="form-group full-width">
+              <label for="message">Your Message</label>
+              <textarea id="message" name="message" rows="5" placeholder="Tell me about your vision..." required></textarea>
+            </div>
+          </div>
+          <button type="submit" class="glow-btn submit-btn">Send Message</button>
+        </form>
+        
+        <div id="form-success" class="success-message" style="display: none;">
+          <div class="success-icon">✓</div>
+          <h3>Message Sent!</h3>
+          <p>Thank you for reaching out. I'll get back to you shortly.</p>
+          <button class="glow-btn" id="back-home-btn" style="margin-top: 30px;">Back to Gallery</button>
+        </div>
+      </div>
+    </section>
+  </main>
+  ${renderFooter()}
+`
+
+const renderSocialCard = (social) => `
+  <a href="${social.url}" target="_blank" class="social-card glass-card fade-up" style="--brand-color: ${social.color}">
+    ${social.profilePic ? 
+      `<div class="profile-pic-container"><img src="${social.profilePic}" alt="${social.name} Profile" class="social-profile-pic"></div>` : 
+      `<i class="fa-brands ${social.icon} social-icon"></i>`
+    }
+    <div class="social-info">
+      <h3>${social.name}</h3>
+      <span>Connect on ${social.name}</span>
+    </div>
+    <i class="fa-solid fa-arrow-up-right-from-square arrow-icon"></i>
+  </a>
+`
+
+export const renderContactInfo = () => `
+  ${renderNavbar()}
+  <main id="main-content" class="socials-page">
+    <section id="socials" class="fade-up">
+      <div class="socials-header">
+        <h1 class="hero-title"><span class="highlight">CONTACT</span> DETAILS.</h1>
+        <p class="tagline">Direct channels to reach me or follow my journey across the web.</p>
+      </div>
+
+      <div class="contact-methods-grid">
+        <div class="glass-card contact-method fade-up">
+          <i class="fa-solid fa-envelope method-icon"></i>
+          <div class="method-details">
+            <h3>Email Me</h3>
+            <p>${CONTACT_CONFIG.email}</p>
+          </div>
+          <a href="mailto:${CONTACT_CONFIG.email}" class="glow-btn small">Send Email</a>
+        </div>
+        <div class="glass-card contact-method fade-up">
+          <i class="fa-solid fa-phone method-icon"></i>
+          <div class="method-details">
+            <h3>Call Me</h3>
+            <p>+91 ${CONTACT_CONFIG.phone}</p>
+          </div>
+          <a href="tel:${CONTACT_CONFIG.phone}" class="glow-btn small">Dial Now</a>
+        </div>
+      </div>
+
+      <div class="social-grid primary">
+        ${CONTACT_CONFIG.socials.slice(0, 3).map(social => renderSocialCard(social)).join('')}
+      </div>
+      <div class="social-grid others">
+        ${CONTACT_CONFIG.socials.slice(3).map(social => renderSocialCard(social)).join('')}
+      </div>
+    </section>
+  </main>
+  ${renderFooter()}
+`
