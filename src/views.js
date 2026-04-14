@@ -9,23 +9,48 @@ import { GALLERY_DATA, EXPERIENCE_DATA, CONTACT_CONFIG } from './data'
 export const renderHome = () => `
   ${renderNavbar()}
   <main id="main-content">
-    <section id="hero" class="hero">
-      <div class="hero-content">
-        <h1 class="fade-up">DIL SE<br><span class="highlight">CODER.</span></h1>
-        <p class="tagline fade-up">Software Engineer | Photographer | Gamer</p>
-        <div class="cta-btns fade-up">
-          <button class="glow-btn" id="explore-btn">Explore Journey</button>
-          <button id="impact-btn" class="glow-btn" style="background: transparent; border: 1px solid var(--primary); margin-left: 15px;">
-            Impact: <span id="counter">0</span>x
-          </button>
+    <section id="hero" class="hero-redesign">
+      <div class="hero-top slide-in-bottom">
+        <h1 class="hero-massive-name">AMAN GUPTA</h1>
+        <div class="hero-tags">
+          <span>#FULL-STACK</span>
+          <span>#MERN STACK</span>
+          <span>#DEVELOPMENT</span>
+          <span>#WEB DESIGN</span>
         </div>
       </div>
-      <div class="hero-image fade-up">
-        <img src="/aman_hero.jpg" alt="Aman Gupta Portfolio Hero">
+      
+      <div class="hero-bottom">
+        <div class="hero-intro slide-in-left">
+          <p>
+            Welcome to my portfolio! I'm Aman Gupta, a Full-Stack developer & engineering student. 
+            I craft visually stunning, functional websites and applications that deliver exceptional user experiences.
+          </p>
+          <button class="yellow-btn" id="explore-btn">Start a Project Now ↗</button>
+        </div>
+        <div class="hero-image-box slide-in-right">
+          <div class="dotted-bg"></div>
+          <img src="/aman_hero.jpg" alt="Aman Gupta">
+        </div>
+      </div>
+      
+      <div class="hero-testimonials fade-up">
+        <div class="testimoial-item">
+          <div class="stars">★★★★★</div>
+          <p>"Navigating the portfolio feels natural. Everything aligned and easy to use."</p>
+        </div>
+        <div class="testimoial-item">
+          <div class="stars">★★★★★</div>
+          <p>"Aman captured our vision, turning it into a polished website."</p>
+        </div>
+        <div class="testimoial-item">
+          <div class="stars">★★★★★</div>
+          <p>"The experience feels smooth, fast, exactly how a modern site should be."</p>
+        </div>
       </div>
     </section>
 
-    <section id="about" class="glass-card fade-up">
+    <section id="about" class="glass-card">
       <div class="about-container">
         <div class="about-image-wrapper slide-in-left">
           <img src="/linkdin.png" alt="Aman Gupta Professional Look">
@@ -47,22 +72,22 @@ export const renderHome = () => `
       </div>
     </section>
 
-    <section id="gallery" class="fade-up gallery-section">
-      <h2 class="section-title">GALLERY</h2>
+    <section id="gallery" class="gallery-section">
+      <h2 class="section-title fade-up">GALLERY</h2>
       <div class="gallery-grid">
-        ${GALLERY_DATA.map(item => renderGalleryItem(item)).join('')}
+        ${GALLERY_DATA.map((item, index) => renderGalleryItem(item, index)).join('')}
       </div>
     </section>
 
     <section id="experience">
-      <h2 class="section-title">TECH STACK & PROJECTS</h2>
+      <h2 class="section-title fade-up">TECH STACK & PROJECTS</h2>
       <div class="experience-grid">
-        ${EXPERIENCE_DATA.map(card => renderExperienceCard(card)).join('')}
+        ${EXPERIENCE_DATA.map((card, index) => renderExperienceCard(card, index)).join('')}
       </div>
     </section>
 
     <section id="philosophy" class="fade-up philosophy-section">
-      <h2 style="color: var(--primary);">"SCALE. OPTIMIZE. REPEAT."</h2>
+      <h2 style="color: var(--primary);">"•Design•Develop•Deploy"</h2>
       <p class="philosophy-quote">
         "Code is like photography; it's all about the right perspective and attention to the smallest details."
       </p>
@@ -123,10 +148,10 @@ export const renderConnect = () => `
 
 const renderSocialCard = (social) => `
   <a href="${social.url}" target="_blank" class="social-card glass-card fade-up" style="--brand-color: ${social.color}">
-    ${social.profilePic ? 
-      `<div class="profile-pic-container"><img src="${social.profilePic}" alt="${social.name} Profile" class="social-profile-pic"></div>` : 
-      `<i class="fa-brands ${social.icon} social-icon"></i>`
-    }
+    ${social.profilePic ?
+    `<div class="profile-pic-container"><img src="${social.profilePic}" alt="${social.name} Profile" class="social-profile-pic"></div>` :
+    `<i class="fa-brands ${social.icon} social-icon"></i>`
+  }
     <div class="social-info">
       <h3>${social.name}</h3>
       <span>Connect on ${social.name}</span>
@@ -168,6 +193,66 @@ export const renderContactInfo = () => `
       </div>
       <div class="social-grid others">
         ${CONTACT_CONFIG.socials.slice(3).map(social => renderSocialCard(social)).join('')}
+      </div>
+    </section>
+  </main>
+  ${renderFooter()}
+`
+
+export const renderStartProject = () => `
+  ${renderNavbar()}
+  <main id="main-content" class="start-project-page connect-page">
+    <section id="start-project" class="fade-up">
+      <div class="connect-header">
+        <h1 class="hero-title"><span class="highlight">START YOUR</span> PROJECT.</h1>
+        <p class="tagline">Let's build something extraordinary. Fill out the details below to give me an idea of your vision.</p>
+      </div>
+
+      <div class="glass-card contact-form-container">
+        <form id="project-form" class="connect-form">
+          <div class="form-grid">
+            <div class="form-group full-width">
+              <label for="company">Client / Company Name</label>
+              <input type="text" id="company" name="company" placeholder="Your Name or Company" required>
+            </div>
+            <div class="form-group full-width">
+              <label for="project-title">Project Title / Idea</label>
+              <input type="text" id="project-title" name="project-title" placeholder="E.g. E-Commerce Redesign" required>
+            </div>
+            <div class="form-group">
+              <label for="budget">Estimated Budget</label>
+              <select id="budget" name="budget" required>
+                <option value="" disabled selected>Select range</option>
+                <option value="under500">Under $500</option>
+                <option value="500-1k">$500 - $1,000</option>
+                <option value="1k-5k">$1,000 - $5,000</option>
+                <option value="5k+">$5,000+</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label for="timeline">Desired Timeline</label>
+              <select id="timeline" name="timeline" required>
+                <option value="" disabled selected>Select timeline</option>
+                <option value="asap">ASAP</option>
+                <option value="1month">Within 1 month</option>
+                <option value="1-3months">1-3 months</option>
+                <option value="flexible">Flexible</option>
+              </select>
+            </div>
+            <div class="form-group full-width">
+              <label for="project-details">Detailed Requirements</label>
+              <textarea id="project-details" name="project-details" rows="6" placeholder="Describe the core features, target audience, and any design inspiration..." required></textarea>
+            </div>
+          </div>
+          <button type="submit" class="glow-btn submit-btn" style="width: 100%; margin-top: 20px;">Submit Project Details</button>
+        </form>
+        
+        <div id="project-success" class="success-message" style="display: none; text-align: center;">
+          <div class="success-icon" style="color: var(--primary); font-size: 3rem; margin-bottom: 20px;">✓</div>
+          <h3 style="color: var(--primary); font-size: 2rem; margin-bottom: 15px;">Project Inquiry Received!</h3>
+          <p style="font-size: 1.1rem; color: var(--text-muted);">Thank you for sharing your vision. I'll review these details and get back to you within 24 hours to schedule a discovery call.</p>
+          <button class="glow-btn" id="back-home-project-btn" style="margin-top: 30px;">Back to Home</button>
+        </div>
       </div>
     </section>
   </main>

@@ -7,16 +7,23 @@ import { CONTACT_CONFIG } from './data'
 
 export const renderNavbar = () => `
   <nav>
-    <div class="logo">Engineer__whoclicks</div>
-    <div class="nav-links">
-      <a href="#" data-link="home">Home</a>
-      <a href="#about" data-link="home">About</a>
-      <a href="#gallery" data-link="home">Gallery</a>
-      <a href="#experience" data-link="home">Experience</a>
-      <a href="#" data-link="socials">Socials</a>
-      <a href="#" data-link="connect">Contact</a>
+    <div class="logo">
+      <div class="logo-icon">
+        <img src="/aman_hero.jpg" alt="Aman">
+      </div>
+      Engineer__whoclicks
     </div>
-    <button class="glow-btn" id="nav-connect-btn">Let's Connect</button>
+    <div class="nav-links">
+      <a href="#" data-link="home" class="active">HOME</a>
+      <a href="#about" data-link="home">ABOUT</a>
+      <a href="#gallery" data-link="home">GALLERY</a>
+      <a href="#experience" data-link="home">PROJECTS</a>
+      <a href="#" data-link="socials">SOCIALS</a>
+      <a href="#" data-link="connect">CONTACT</a>
+    </div>
+    <div class="mobile-nav-toggle" id="mobile-nav-toggle">
+      <i class="fa-solid fa-bars"></i>
+    </div>
   </nav>
 `
 
@@ -25,13 +32,14 @@ export const renderFooter = () => `
     <div class="footer-cta">
       <h2>Reach Out to me!</h2>
       <p>Discuss a project or just want to say hi? My inbox is open for all.</p>
-      <strong>"Software Engineer @Engineer__whoclicks | building refactornow.dev"</strong>
+      <button class="glow-btn" data-link="connect" style="margin-top: 20px; font-size: 1.1rem; padding: 14px 38px;">
+        Let's Connect
+      </button>
+      <br><br>
+      <strong>"Software Engineer @Aman gupta"</strong>
     </div>
 
-    <div class="footer-meta">
-      <span><i class="fa-solid fa-location-dot"></i> Remote</span>
-      <span>Open for opportunities: No</span>
-    </div>
+
 
     <div class="footer-social-links">
       ${CONTACT_CONFIG.socials.map((social) => `
@@ -41,24 +49,28 @@ export const renderFooter = () => `
       `).join('')}
     </div>
 
-    <p class="footer-note">Made with ❤️ by DeveloperFolio Team · Theme by developerFolio</p>
+    <p class="footer-note">Made with ❤️ by Engineer__whoclicks Team</p>
   </footer>
 `
 
-export const renderGalleryItem = (item) => `
-  <div class="gallery-item">
+export const renderGalleryItem = (item, index = 0) => {
+  const delay = (index % 4) * 0.1;
+  return `
+  <div class="gallery-item zoom-in" style="transition-delay: ${delay}s">
     <img src="${item.image}" alt="${item.title}">
     <div class="gallery-overlay">
       <h3>${item.title}</h3>
       <span>${item.category}</span>
     </div>
   </div>
-`
+`};
 
-export const renderExperienceCard = (card) => `
-  <div class="experience-card glass-card fade-up">
+export const renderExperienceCard = (card, index = 0) => {
+  const delay = (index % 3) * 0.15;
+  return `
+  <div class="experience-card glass-card fade-up" style="transition-delay: ${delay}s">
     <h3>${card.title}</h3>
     <p class="stat-label">${card.tags}</p>
     <p style="margin-top: 10px; color: var(--text-muted);">${card.desc}</p>
   </div>
-`
+`};
