@@ -5,7 +5,9 @@
 
 import { CONTACT_CONFIG } from './data'
 
-export const renderNavbar = () => `
+export const renderNavbar = (activeView = 'home') => {
+  const getActiveClass = (view) => activeView === view ? 'active' : '';
+  return `
   <nav>
     <div class="logo">
       <div class="logo-icon">
@@ -14,18 +16,18 @@ export const renderNavbar = () => `
       Engineer__whoclicks
     </div>
     <div class="nav-links">
-      <a href="#" data-link="home" class="active">HOME</a>
+      <a href="#" data-link="home" class="${getActiveClass('home')}">HOME</a>
       <a href="#about" data-link="home">ABOUT</a>
-      <a href="#gallery" data-link="home">GALLERY</a>
+      <a href="#" data-link="gallery" class="${getActiveClass('gallery')}">GALLERY</a>
       <a href="#experience" data-link="home">PROJECTS</a>
-      <a href="#" data-link="socials">SOCIALS</a>
-      <a href="#" data-link="connect">CONTACT</a>
+      <a href="#" data-link="socials" class="${getActiveClass('socials')}">SOCIALS</a>
+      <a href="#" data-link="connect" class="${getActiveClass('connect')}">CONTACT</a>
     </div>
     <div class="mobile-nav-toggle" id="mobile-nav-toggle">
       <i class="fa-solid fa-bars"></i>
     </div>
   </nav>
-`
+`}
 
 export const renderFooter = () => `
   <footer class="site-footer">

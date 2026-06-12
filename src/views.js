@@ -7,7 +7,7 @@ import { renderNavbar, renderFooter, renderGalleryItem, renderExperienceCard } f
 import { GALLERY_DATA, EXPERIENCE_DATA, CONTACT_CONFIG } from './data'
 
 export const renderHome = () => `
-  ${renderNavbar()}
+  ${renderNavbar('home')}
   <main id="main-content">
     <section id="hero" class="hero-redesign">
       <div class="hero-top slide-in-bottom">
@@ -73,9 +73,12 @@ export const renderHome = () => `
     </section>
 
     <section id="gallery" class="gallery-section">
-      <h2 class="section-title fade-up">GALLERY</h2>
+      <h2 class="section-title fade-up">GALLERY PREVIEW</h2>
       <div class="gallery-grid">
-        ${GALLERY_DATA.map((item, index) => renderGalleryItem(item, index)).join('')}
+        ${GALLERY_DATA.slice(0, 8).map((item, index) => renderGalleryItem(item, index)).join('')}
+      </div>
+      <div style="text-align: center; margin-top: 40px;" class="fade-up">
+        <button class="yellow-btn" data-link="gallery" id="view-full-gallery-btn">Explore Full Gallery ↗</button>
       </div>
     </section>
 
@@ -97,7 +100,7 @@ export const renderHome = () => `
 `
 
 export const renderConnect = () => `
-  ${renderNavbar()}
+  ${renderNavbar('connect')}
   <main id="main-content" class="connect-page">
     <section id="connect" class="fade-up">
       <div class="connect-header">
@@ -161,7 +164,7 @@ const renderSocialCard = (social) => `
 `
 
 export const renderContactInfo = () => `
-  ${renderNavbar()}
+  ${renderNavbar('socials')}
   <main id="main-content" class="socials-page">
     <section id="socials" class="fade-up">
       <div class="socials-header">
@@ -169,24 +172,7 @@ export const renderContactInfo = () => `
         <p class="tagline">Direct channels to reach me or follow my journey across the web.</p>
       </div>
 
-      <div class="contact-methods-grid">
-        <div class="glass-card contact-method fade-up">
-          <i class="fa-solid fa-envelope method-icon"></i>
-          <div class="method-details">
-            <h3>Email Me</h3>
-            <p>${CONTACT_CONFIG.email}</p>
-          </div>
-          <a href="mailto:${CONTACT_CONFIG.email}" class="glow-btn small">Send Email</a>
-        </div>
-        <div class="glass-card contact-method fade-up">
-          <i class="fa-solid fa-phone method-icon"></i>
-          <div class="method-details">
-            <h3>Call Me</h3>
-            <p>+91 ${CONTACT_CONFIG.phone}</p>
-          </div>
-          <a href="tel:${CONTACT_CONFIG.phone}" class="glow-btn small">Dial Now</a>
-        </div>
-      </div>
+
 
       <div class="social-grid primary">
         ${CONTACT_CONFIG.socials.slice(0, 3).map(social => renderSocialCard(social)).join('')}
@@ -200,7 +186,7 @@ export const renderContactInfo = () => `
 `
 
 export const renderStartProject = () => `
-  ${renderNavbar()}
+  ${renderNavbar('connect')}
   <main id="main-content" class="start-project-page connect-page">
     <section id="start-project" class="fade-up">
       <div class="connect-header">
@@ -258,3 +244,104 @@ export const renderStartProject = () => `
   </main>
   ${renderFooter()}
 `
+
+export const renderGalleryPage = () => {
+  const categories = ['All', ...new Set(GALLERY_DATA.map(item => item.category.split('/')[0].trim()))]
+
+  return `
+    ${renderNavbar('gallery')}
+    <main id="main-content" class="gallery-page-container">
+      <section id="gallery-hero" class="fade-up">
+        <div class="gallery-hero-content">
+          <h1 class="hero-title"><span class="highlight">CREATIVE</span> GALLERY.</h1>
+          <p class="tagline">A visual journey through landscapes, architecture, and daily life, captured through my lens.</p>
+        </div>
+        
+        <div class="gallery-controls-wrapper glass-card">
+          <div class="search-box-container">
+            <i class="fa-solid fa-magnifying-glass search-icon"></i>
+            <input type="text" id="gallery-search" placeholder="Search by title or category...">
+          </div>
+          <div class="filter-tabs-container">
+            ${categories.map((cat, idx) => `
+              <button class="filter-tab ${idx === 0 ? 'active' : ''}" data-category="${cat}">
+                ${cat}
+              </button>
+            `).join('')}
+          </div>
+        </div>
+      </section>
+
+      <section class="gallery-content-section">
+        <div id="gallery-grid-dynamic" class="gallery-grid-dynamic fade-up">
+          <!-- Rendered dynamically by logic.js -->
+        </div>
+        <div id="gallery-empty-state" class="gallery-empty-state" style="display: none;">
+          <i class="fa-solid fa-camera-retro empty-icon"></i>
+          <h3>No images found</h3>
+          <p>Try searching for a different keyword or category.</p>
+        </div>
+      </section>
+    </main>
+
+    <!-- Premium Lightbox Modal -->
+    <div id="gallery-lightbox" class="lightbox-modal" style="display: none;">
+      <button class="lightbox-close" id="lightbox-close-btn" aria-label="Close Lightbox">&times;</button>
+      
+      <button class="lightbox-nav prev" id="lightbox-prev-btn" aria-label="Previous Image">
+        <i class="fa-solid fa-chevron-left"></i>
+      </button>
+      
+      <div class="lightbox-content-container">
+        <div class="lightbox-image-wrapper">
+          <img id="lightbox-img" src="" alt="Lightbox image">
+        </div>
+        <div class="lightbox-details-panel glass-card">
+          <div class="details-text">
+            <h3 id="lightbox-title">Image Title</h3>
+            <span id="lightbox-category" class="category-badge">Category</span>
+          </div>
+          
+          <!-- Photography Metadata / EXIF Info -->
+          <div class="exif-data-grid">
+            <div class="exif-item">
+              <i class="fa-solid fa-camera"></i>
+              <div>
+                <span class="exif-label">Camera</span>
+                <span class="exif-val" id="exif-camera">Sony α7R IV</span>
+              </div>
+            </div>
+            <div class="exif-item">
+              <i class="fa-solid fa-bullseye"></i>
+              <div>
+                <span class="exif-label">Aperture</span>
+                <span class="exif-val" id="exif-aperture">f/2.8</span>
+              </div>
+            </div>
+            <div class="exif-item">
+              <i class="fa-solid fa-stopwatch"></i>
+              <div>
+                <span class="exif-label">Shutter</span>
+                <span class="exif-val" id="exif-shutter">1/160s</span>
+              </div>
+            </div>
+            <div class="exif-item">
+              <i class="fa-solid fa-gauge"></i>
+              <div>
+                <span class="exif-label">ISO</span>
+                <span class="exif-val" id="exif-iso">100</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      
+      <button class="lightbox-nav next" id="lightbox-next-btn" aria-label="Next Image">
+        <i class="fa-solid fa-chevron-right"></i>
+      </button>
+    </div>
+
+    ${renderFooter()}
+  `
+}
+
